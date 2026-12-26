@@ -102,6 +102,7 @@ export const TOOLS = [
                                 "type": "string",
                                 "enum": [
                                     "tap",
+                                    "drag",
                                     "type_text",
                                     "submit",
                                     "scroll",
@@ -213,6 +214,30 @@ export const TOOLS = [
                             "optional": {
                                 "type": "boolean",
                                 "description": "Když se krok nepovede, pokračuj dalším"
+                            },
+                            "to_id": {
+                                "type": "integer",
+                                "description": "Kam: číslo prvku"
+                            },
+                            "to_label": {
+                                "type": "string",
+                                "description": "Kam: popisek prvku"
+                            },
+                            "to_x": {
+                                "type": "integer",
+                                "description": "Kam: pixel"
+                            },
+                            "to_y": {
+                                "type": "integer",
+                                "description": "Kam: pixel"
+                            },
+                            "page": {
+                                "type": "string",
+                                "enum": [
+                                    "left",
+                                    "right"
+                                ],
+                                "description": "Cestou přejet na vedlejší plochu; to_x, to_y pak platí tam"
                             }
                         },
                         "required": [
@@ -332,6 +357,81 @@ export const TOOLS = [
         },
         "annotations": {
             "title": "Klepnout",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "openWorldHint": true
+        }
+    },
+    {
+        "name": "drag",
+        "title": "Přetáhnout",
+        "description": "Podrží prvek a přetáhne ho na jiné místo (ikony, složky, pořadí v seznamu). Ikonu nepouštěj na horní okraj, tam bývá Odinstalovat.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "description": "Číslo prvku z poslední obrazovky"
+                },
+                "label": {
+                    "type": "string",
+                    "description": "Popisek prvku místo id. Musí být na obrazovce jediný; chvíli se na něj čeká"
+                },
+                "x": {
+                    "type": "integer",
+                    "description": "Pixel"
+                },
+                "y": {
+                    "type": "integer",
+                    "description": "Pixel"
+                },
+                "to_id": {
+                    "type": "integer",
+                    "description": "Kam: číslo prvku"
+                },
+                "to_label": {
+                    "type": "string",
+                    "description": "Kam: popisek prvku"
+                },
+                "to_x": {
+                    "type": "integer",
+                    "description": "Kam: pixel"
+                },
+                "to_y": {
+                    "type": "integer",
+                    "description": "Kam: pixel"
+                },
+                "page": {
+                    "type": "string",
+                    "enum": [
+                        "left",
+                        "right"
+                    ],
+                    "description": "Cestou přejet na vedlejší plochu; to_x, to_y pak platí tam"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Přesně česky, co klepnutí udělá, komu a s jakým obsahem"
+                },
+                "effect": {
+                    "type": "string",
+                    "description": "Následek: send = odešle zprávu, zveřejní, zavolá; pay = zaplatí nebo závazně objedná; other = smaže, nainstaluje, udělí oprávnění, přijme podmínky; none = nic z toho",
+                    "enum": [
+                        "none",
+                        "send",
+                        "pay",
+                        "other"
+                    ]
+                }
+            },
+            "required": [
+                "description",
+                "effect"
+            ],
+            "additionalProperties": false
+        },
+        "annotations": {
+            "title": "Přetáhnout",
             "readOnlyHint": false,
             "destructiveHint": true,
             "openWorldHint": true
