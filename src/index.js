@@ -134,7 +134,7 @@ export class Bridge extends DurableObject {
     switch (m.method) {
       case 'initialize': return ok({
         protocolVersion: VERSIONS.includes(m.params?.protocolVersion) ? m.params.protocolVersion : '2025-06-18',
-        capabilities: { tools: {} }, serverInfo: { name: 'ruka', title: 'Ruka – ovládání telefonu', version: '1.0.0' }, instructions: INSTRUCTIONS,
+        capabilities: { tools: {} }, serverInfo: { name: 'ruka', title: 'Ruka – ovládání telefonu', version: '1.2.0' }, instructions: INSTRUCTIONS,
       });
       case 'ping': return ok({});
       case 'tools/list': return ok({ tools: TOOLS });
